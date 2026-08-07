@@ -30,10 +30,17 @@ public class OrderController {
     OrderInfo selectOrderById(@PathVariable("id") Integer id){
         OrderInfo orderInfo = orderService.SelectOrderById(id);
 
-        List<ServiceInstance> servers = discoveryClient.getInstances("product-service");
+        //非负载均衡
+        /*List<ServiceInstance> servers = discoveryClient.getInstances("product-service");
+        if(servers.isEmpty()){
+            log.warn("no instance of product-service available");
+            return null;
+        }
         EurekaServiceInstance server = (EurekaServiceInstance)servers.get(0);
         String url = server.getUri() + "/product/" + orderInfo.getProductId();
-        log.warn(url);
+        log.warn(url);*/
+        //负载均衡，使用 Spring Cloud LoadBalancer，使用 service-name 代替 ip:port，会自动选择实例进行替换
+        String url = "http://product-service/product/" + orderInfo.getProductId();
 
         ProductInfo productInfo = restTemplate.getForObject(url, ProductInfo.class);
         orderInfo.setProductInfo(productInfo);
