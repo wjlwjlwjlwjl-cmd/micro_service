@@ -2,6 +2,7 @@ package com.wjl.api;
 
 import model.ProductInfo;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.cloud.openfeign.SpringQueryMap;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,7 +17,7 @@ public interface ProductApi {
     public String test1(@RequestParam("num1") Integer num1, @RequestParam("num2") Integer num2);
 
     @RequestMapping("/test2")
-    public String test2(ProductInfo productInfo);
+    public String test2(@SpringQueryMap ProductInfo productInfo);
 
     @RequestMapping("/{id}")
     public ProductInfo selectProductById(@PathVariable("id") Integer id);
