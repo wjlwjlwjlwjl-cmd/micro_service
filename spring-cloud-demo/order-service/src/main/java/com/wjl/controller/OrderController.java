@@ -5,9 +5,10 @@ import com.wjl.entity.ProductInfo;
 import com.wjl.service.OrderService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
-import org.springframework.cloud.netflix.eureka.EurekaServiceInstance;
+//import org.springframework.cloud.netflix.eureka.EurekaServiceInstance;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,6 +26,13 @@ public class OrderController {
     RestTemplate restTemplate;
     @Autowired
     DiscoveryClient discoveryClient;
+    @Value("${nacos.test.num:0}")
+    Integer num;
+
+    @RequestMapping("get_num")
+    Integer getNum(){
+        return num;
+    }
 
     @RequestMapping("/{id}")
     OrderInfo selectOrderById(@PathVariable("id") Integer id){

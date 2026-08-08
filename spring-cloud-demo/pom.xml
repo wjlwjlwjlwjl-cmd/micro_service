@@ -11,7 +11,7 @@
     <modules>
         <module>order-service</module>
         <module>product-service</module>
-        <module>eureka-service</module>
+        <!--<module>eureka-service</module>-->
     </modules>
 
     <parent>
@@ -28,6 +28,7 @@
         <mybatis.version>3.0.3</mybatis.version>
         <mysql.version>8.0.33</mysql.version>
         <spring-cloud.version>2022.0.3</spring-cloud.version>
+        <spring-cloud-alibaba.version>2022.0.0.0-RC2</spring-cloud-alibaba.version>
     </properties>
     <dependencies>
         <dependency>
@@ -62,6 +63,13 @@
                 <artifactId>mybatis-spring-boot-starter-test</artifactId>
                 <version>${mybatis.version}</version>
                 <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>
