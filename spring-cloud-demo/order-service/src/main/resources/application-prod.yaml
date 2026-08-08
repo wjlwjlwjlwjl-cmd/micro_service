@@ -14,7 +14,7 @@ spring:
         server-addr: localhost:8848
         cluster-name: SH
         ephemeral: false
-        namespace: 6e61929d-a9bd-4504-9031-6ca57bc6c0b0
+        # namespace: 6e61929d-a9bd-4504-9031-6ca57bc6c0b0
 mybatis:
   configuration: # 配置打印 MyBatis日志
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

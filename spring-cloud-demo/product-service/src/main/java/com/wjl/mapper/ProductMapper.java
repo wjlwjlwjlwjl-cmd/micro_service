@@ -1,6 +1,6 @@
 package com.wjl.mapper;
 
-import com.wjl.entity.ProductInfo;
+import model.ProductInfo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 

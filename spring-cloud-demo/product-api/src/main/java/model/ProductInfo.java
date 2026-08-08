@@ -1,4 +1,4 @@
-package com.wjl.entity;
+package model;
 
 import lombok.Data;
 

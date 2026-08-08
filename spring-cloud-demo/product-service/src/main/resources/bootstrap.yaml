@@ -7,4 +7,4 @@ spring:
     nacos:
       config:
         server-addr: localhost:8848
-        namespace: 6e61929d-a9bd-4504-9031-6ca57bc6c0b0
+        #namespace: 6e61929d-a9bd-4504-9031-6ca57bc6c0b0

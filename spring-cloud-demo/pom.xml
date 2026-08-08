@@ -11,6 +11,7 @@
     <modules>
         <module>order-service</module>
         <module>product-service</module>
+        <module>product-api</module>
         <!--<module>eureka-service</module>-->
     </modules>
 

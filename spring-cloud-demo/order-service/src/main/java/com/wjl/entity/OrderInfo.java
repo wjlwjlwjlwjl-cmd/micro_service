@@ -1,6 +1,7 @@
 package com.wjl.entity;
 
 import lombok.Data;
+import model.ProductInfo;
 
 import java.sql.Date;
 

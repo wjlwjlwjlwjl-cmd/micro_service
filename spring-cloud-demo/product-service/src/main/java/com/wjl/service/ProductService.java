@@ -1,7 +1,7 @@
 package com.wjl.service;
 
-import com.wjl.entity.ProductInfo;
 import com.wjl.mapper.ProductMapper;
+import model.ProductInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
