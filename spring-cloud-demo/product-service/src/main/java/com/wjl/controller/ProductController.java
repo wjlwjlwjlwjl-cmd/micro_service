@@ -44,4 +44,9 @@ public class ProductController implements ProductApi{
     public String test3(@RequestBody ProductInfo productInfo){
         return "get body: " + productInfo;
     }
+
+    @RequestMapping("/test4")
+    public String test4(String username){
+        return username;
+    }
 }
